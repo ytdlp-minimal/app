@@ -1,0 +1,58 @@
+# Go build outputs
+*.exe
+*.dll
+*.dylib
+*.test
+*.out
+*.prof
+coverage/
+coverage.out
+bin/
+
+# Build and release artifacts
+release/
+
+# Go caches/modules
+/vendor/
+*.sum.tmp
+/.build-cache/
+
+# Runtime data
+Downloads/
+data/logs/
+data/config/
+data/tools/
+*.log
+
+# Backups and temporary files
+*.bkk
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# JetBrains
+.idea/
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride

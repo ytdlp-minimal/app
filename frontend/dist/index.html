@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>YTDLP Minimal</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="container-fluid">
+      <header class="d-flex align-items-center gap-2 border-bottom">
+        <img class="logo" src="/appicon.png" alt="">
+        <strong>YTDLP Minimal</strong>
+        <div class="theme-toggle d-flex align-items-center rounded-pill ms-auto" role="group" aria-label="Theme">
+          <button type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/>
+            </svg>
+          </button>
+          <button type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <form id="download-form">
+        <label for="url">Video URL</label>
+        <div class="d-flex gap-2">
+          <input id="url" class="form-control form-control-sm" type="url" placeholder="https://youtube.com/watch?v=..." required>
+          <button id="paste" type="button" class="btn btn-outline-secondary btn-sm">Paste</button>
+        </div>
+        <div class="download-options row g-2 align-items-end">
+          <div class="col">
+            <label for="quality">Quality (maximum)</label>
+            <select id="quality" class="form-select form-select-sm">
+              <option value="best">Best available</option>
+              <option value="2160">2160p (4K)</option>
+              <option value="1440">1440p (QHD)</option>
+              <option value="1080">1080p (Full HD)</option>
+              <option value="720">720p (HD)</option>
+              <option value="480">480p (SD)</option>
+              <option value="360">360p</option>
+            </select>
+          </div>
+          <div class="col">
+            <label for="format">Format</label>
+            <select id="format" class="form-select form-select-sm">
+              <option value="auto">Auto</option>
+              <option value="mp4">MP4</option>
+              <option value="mkv">MKV</option>
+              <option value="webm">WebM</option>
+              <option value="mp3">MP3 (audio only)</option>
+            </select>
+          </div>
+          <div class="download-action col-auto"><button id="download" class="btn btn-primary btn-sm" disabled>Download</button></div>
+        </div>
+        <p id="format-hint" class="hint"></p>
+      </form>
+      <div class="status d-flex align-items-center justify-content-between gap-2 flex-wrap">
+        <span id="result" role="status">Connecting to Wails...</span>
+        <button id="open-downloads" type="button" class="btn btn-outline-secondary btn-sm">Open Downloads</button>
+      </div>
+      <section id="download-queue" aria-labelledby="queue-title" hidden>
+        <div class="queue-heading d-flex align-items-center gap-2">
+          <strong id="queue-title">Download queue</strong>
+          <span id="queue-count" class="hint"></span>
+          <button id="clear-queue" class="btn btn-outline-secondary btn-sm" type="button">Clear queue</button>
+        </div>
+        <div class="queue-active">
+          <div id="active-download"></div>
+          <div id="progress-row" hidden>
+            <div class="progress" id="progress-track" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress" class="progress-bar"></div></div>
+            <span id="progress-detail"></span>
+          </div>
+        </div>
+        <ul id="waiting-downloads"></ul>
+      </section>
+      <div class="accordion accordion-flush" id="activity">
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#activity-panel" aria-expanded="false" aria-controls="activity-panel">Activity log</button></h2>
+          <div id="activity-panel" class="accordion-collapse collapse"><div class="accordion-body">
+            <pre id="output" aria-label="Download log"></pre>
+          </div></div>
+        </div>
+      </div>
+      <div class="accordion accordion-flush" id="local-tools">
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tools-panel" aria-expanded="false" aria-controls="tools-panel"><span>Local tools</span><span id="tool-count" class="ms-auto">Checking...</span></button></h2>
+          <div id="tools-panel" class="accordion-collapse collapse"><div class="accordion-body">
+            <div id="tools">Checking...</div>
+            <div class="tool-status-line"><p id="version" class="hint">yt-dlp version: checking...</p><span id="refresh-status" class="hint" role="status"></span></div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button id="update" type="button" class="btn btn-primary btn-sm" disabled>Update yt-dlp</button>
+              <button id="check" type="button" class="btn btn-outline-secondary btn-sm">Refresh status</button>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </main>
+    <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/app.js" onerror="document.getElementById('result').textContent='Error: app.js could not be loaded.'"></script>
+  </body>
+</html>
